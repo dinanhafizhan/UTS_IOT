@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>IoT Dashboard Realtime (MQTT)</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+  <style>
+    .relay-controls {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    button.on {
+      background-color: #2ecc71;
+      color: white;
+    }
+    button.off {
+      background-color: #e74c3c;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>📊 IoT Realtime Monitoring</h1>
+
+    <!-- Statistik -->
+    <article>
+      <h3>📈 Statistik</h3>
+      <p><b>Suhu Maks:</b> <span id="max">-</span> °C</p>
+      <p><b>Suhu Min:</b> <span id="min">-</span> °C</p>
+      <p><b>Suhu Rata-rata:</b> <span id="avg">-</span> °C</p>
+    </article>
+
+    <!-- Data Sensor -->
+    <article>
+      <h3>📅 Data Sensor Terbaru</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Suhu (°C)</th>
+            <th>Kelembapan (%)</th>
+            <th>Kecerahan (lux)</th>
+            <th>Waktu</th>
+          </tr>
+        </thead>
+        <tbody id="sensorTable"></tbody>
+      </table>
+    </article>
+
+    <!-- Kontrol Relay -->
+    <article>
+  <h3>💡 Kontrol Relay</h3>
+  <div class="relay-controls">
+    <button id="btnOn" class="on">ON</button>
+    <button id="btnOff" class="off">OFF</button>
+  </div>
+  <p>Status: <b id="relayStatus">Tidak diketahui</b></p>
+</article>
+
+  </main>
+
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
